@@ -1,0 +1,36 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "Chat application project ",
+  "keywords": [
+    "\"\""
+  ],
+  "homepage": "https://github.com/shanmuk8314/chat-application#readme",
+  "bugs": {
+    "url": "https://github.com/shanmuk8314/chat-application/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shanmuk8314/chat-application.git"
+  },
+  "license": "ISC",
+  "author": "Shanmuk",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
