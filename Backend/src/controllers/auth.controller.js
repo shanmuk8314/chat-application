@@ -1,14 +1,17 @@
 import { generateToken } from "../lib/utils.js";
 import User from "../models/user.model.js";
-import bcrypt, { genSalt } from "bcryptjs"
+import bcrypt from "bcryptjs"
 export const signup = async (req,res)=>{   // user Signup 
     const {fullName, email, password} = req.body // Destructuing the data 
     try{
+        if(!fullName || !email || !password){
+        return res.status(400).json({message :"All Fields are Required"} )   
+        }
      if (password.length <6){
-        return res.status(400).jsoc({message :"Password must be at least 6 Characters"})
+        return res.status(400).json({message :"Password must be at least 6 Characters"})
      }   
      const user = await User.findOne({email})
-     if(email) return res.status(400).json({message :"Email already exists"});
+     if(user) return res.status(400).json({message :"Email already exists"});
      const salt = await bcrypt.genSalt(10);
      const hashedPassword = await bcrypt.hash(password,salt)
 
@@ -28,7 +31,7 @@ export const signup = async (req,res)=>{   // user Signup
         })
 
      } else{
-        res.send(400).json({message : "Invalid User Data"})
+        res.status(400).json({message : "Invalid User Data"})
      }
 
     } catch(error){ console.log("Error in signup contorller", error.message)
@@ -37,8 +40,21 @@ export const signup = async (req,res)=>{   // user Signup
     }
     }
 
-export const login = (req,res)=>{
-    res.send("login route");
+export const login = async (req,res)=>{
+    const {email,password} = req.body;
+    try{
+        const user = await User.findOne({email});
+        if(!user){
+            return res.status(400).json({message: "Invalid Credentials"})
+        }
+        const isPassword = await bcrypt.compare(password,user.password) 
+        if(!isPassword) {
+                        return res.status(400).json({message: "Invalid Credentials"})
+
+        }
+    } catch (error){
+
+    };
 };
 
 export const logout = (req,res)=>{

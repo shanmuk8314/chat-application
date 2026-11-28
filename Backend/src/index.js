@@ -11,10 +11,10 @@ app.use(express.json())
 app.use("/api/auth",authRoutes)
 const PORT = process.env.PORT;
 
-app.listen(PORT, ()=>{
-    console.log(`Server is running on port : ${PORT}`);
-    connectDB()
-})
+app.listen(PORT, () => {
+    console.log(`Server is running on port : ${PORT}\nhttp://localhost:${PORT}`);
+    connectDB();
+});
 
 export default app;
 
