@@ -5,6 +5,7 @@ import {connectDB} from "./lib/db.js"
 
 dotenv.config(); //to use the values from env file.
 const app = express();
+app.use(express.json())
 
 
 app.use("/api/auth",authRoutes)
