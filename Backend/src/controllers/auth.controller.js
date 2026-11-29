@@ -94,7 +94,7 @@ export const updateProfile = async (req, res)=>{
     }
 
 }
-export const checkAuth =(req,res)=>{
+export const checkAuth =(req,res)=>{   // Checks whether the user is authenticated and returns their user details to the frontend.
     try{
         res.status(200).json(req.user);
     }
