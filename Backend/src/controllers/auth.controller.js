@@ -77,10 +77,31 @@ export const logout = (req,res)=>{
 };
 export const updateProfile = async (req, res)=>{
     try{
-        
+   const {profilePic} = req.body;
+  const userId =  req.user._id;
+  if(userId) {
+    return res.status(400).json({
+   message: "User Id not Found"
+    })
+  }   
+  const uploadResoponse = await cloudinary.uploader.upload(profilePic); // uploaded the image 
+  const updateUser =await User.findByIdAndUpdate(userId,{profiePic:uploadResoponse.secure_url},{new:true}) 
+  res.status(200).json(updateUser)
     }
     catch(error){
-
+        console.log("error in updating the Profile Pic",error)
+        res.status(500).json({message : "Internal server Error"})
     }
 
+}
+export const checkAuth =(req,res)=>{
+    try{
+        res.status(200).json(req.user);
+    }
+    catch (error) {
+   console.log("Error in checkAuth Contorller",error.message)
+   res.status(500).json({
+    message: "Internal Server Error"
+   });     
+    }
 }
