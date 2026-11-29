@@ -1,3 +1,4 @@
+import { useReducer } from "react";
 import { generateToken } from "../lib/utils.js";
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs"
@@ -52,11 +53,25 @@ export const login = async (req,res)=>{
                         return res.status(400).json({message: "Invalid Credentials"})
 
         }
+        generateToken(user._id.res)
+        res.status(200).json({_id :user._id,
+          fullName : user.fullName,
+        email : user.email,
+        password : user.hashedPassword,
+   profilePic : user.profilePic,       
+        })
     } catch (error){
-
+        console.log(`Error in Login ${error.message}`)
     };
 };
 
 export const logout = (req,res)=>{
-    res.send("logout route");
+    try{
+   res.clearCookie("jwt");res.status(200).json({message : "Logout successfull"})
+    }
+    catch (error){
+        console.log(`Error in Login ${error.message}`);
+      res.status(500).json({message : "Internal server Error"})  
+    }
+    
 };
