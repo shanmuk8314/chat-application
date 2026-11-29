@@ -2,11 +2,12 @@ import express from "express"
 import dotenv from "dotenv"
 import authRoutes from "./routes/auth.route.js";
 import {connectDB} from "./lib/db.js"
+import cookiesParcer from "cookie-parser" // It will convert the raw data into structured format like JSON
 
 dotenv.config(); //to use the values from env file.
 const app = express();
 app.use(express.json())
-
+app.use(cookiesParcer());
 
 app.use("/api/auth",authRoutes)
 const PORT = process.env.PORT;
