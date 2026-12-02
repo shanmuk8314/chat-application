@@ -34,3 +34,13 @@ export const getMessages = async(req,res)=>{
     
 }
 
+export const sendMessage = async (req,res) =>{
+    try{
+        const {text , image} = req.body ;
+        const {id : reciverId } = req.params;
+        const senderId = req.user_id;
+        
+
+    }
+    catch (error) {}
+}
