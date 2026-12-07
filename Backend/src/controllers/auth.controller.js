@@ -1,7 +1,7 @@
-import { useReducer } from "react";
 import { generateToken } from "../lib/utils.js";
 import User from "../models/user.model.js";
-import bcrypt from "bcryptjs"
+import bcrypt from "bcryptjs";
+import cloudinary from "../lib/cloudinary.js";
 export const signup = async (req,res)=>{   // user Signup 
     const {fullName, email, password} = req.body // Destructuing the data 
     try{
@@ -53,16 +53,17 @@ export const login = async (req,res)=>{
                         return res.status(400).json({message: "Invalid Credentials"})
 
         }
-        generateToken(user._id.res)
-        res.status(200).json({_id :user._id,
-          fullName : user.fullName,
-        email : user.email,
-        password : user.hashedPassword,
-   profilePic : user.profilePic,       
-        })
-    } catch (error){
-        console.log(`Error in Login ${error.message}`)
-    };
+        generateToken(user._id, res);
+        res.status(200).json({
+            _id: user._id,
+            fullName: user.fullName,
+            email: user.email,
+            profilePic: user.profilePic,
+        });
+    } catch (error) {
+        console.log(`Error in Login ${error.message}`);
+        res.status(500).json({ message: "Internal Server Error" });
+    }
 };
 
 export const logout = (req,res)=>{
@@ -75,25 +76,28 @@ export const logout = (req,res)=>{
     }
     
 };
-export const updateProfile = async (req, res)=>{
-    try{
-   const {profilePic} = req.body;
-  const userId =  req.user._id;
-  if(userId) {
-    return res.status(400).json({
-   message: "User Id not Found"
-    })
-  }   
-  const uploadResoponse = await cloudinary.uploader.upload(profilePic); // uploaded the image 
-  const updateUser =await User.findByIdAndUpdate(userId,{profiePic:uploadResoponse.secure_url},{new:true}) 
-  res.status(200).json(updateUser)
-    }
-    catch(error){
-        console.log("error in updating the Profile Pic",error)
-        res.status(500).json({message : "Internal server Error"})
-    }
+export const updateProfile = async (req, res) => {
+    try {
+        const { profilePic } = req.body;
+        const userId = req.user._id;
 
-}
+        if (!profilePic) {
+            return res.status(400).json({ message: "Profile pic is required" });
+        }
+
+        const uploadResponse = await cloudinary.uploader.upload(profilePic);
+        const updatedUser = await User.findByIdAndUpdate(
+            userId,
+            { profilePic: uploadResponse.secure_url },
+            { new: true }
+        );
+
+        res.status(200).json(updatedUser);
+    } catch (error) {
+        console.log("error in updating the Profile Pic", error);
+        res.status(500).json({ message: "Internal server Error" });
+    }
+};
 export const checkAuth =(req,res)=>{   // Checks whether the user is authenticated and returns their user details to the frontend.
     try{
         res.status(200).json(req.user);
